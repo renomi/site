@@ -1,0 +1,232 @@
+---
+import {
+  CheckIcon,
+  CopyIcon,
+  DownloadSimpleIcon,
+  GithubLogoIcon,
+  HandWavingIcon,
+  LinkedinLogoIcon,
+  XLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { Image } from "astro:assets";
+
+import avatarImage from "@/assets/images/avatar.webp";
+import profile from "@/data/profile.json";
+import { resolveLocale } from "@/i18n/utils";
+import * as m from "@/paraglide/messages.js";
+
+const locale = resolveLocale(Astro.currentLocale);
+const copyEmailAria = m.hero_copy_email_aria({ email: profile.email }, { locale });
+---
+
+<section id="intro" tabindex="-1" class="scroll-mt-24 pt-14 pb-16 focus:outline-none sm:pt-20 sm:pb-20">
+  <div class="enter-stagger">
+    <div
+      style="--delay: 0ms; --travel: 6px"
+      class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5"
+    >
+      <div
+        class="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-surface-elevated shadow-(--shadow-subtle) ring-1 ring-line after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:ring-1 after:ring-inset after:ring-black/5 sm:h-19 sm:w-19 dark:after:ring-white/10"
+      >
+        <Image
+          src={avatarImage}
+          alt={m.hero_portrait_alt({}, { locale })}
+          width={152}
+          height={152}
+          widths={[76, 152]}
+          sizes="(min-width: 640px) 76px, 64px"
+          format="webp"
+          quality={85}
+          priority
+          class="h-full w-full object-cover object-[50%_36%]"
+        />
+      </div>
+
+      <div>
+        <div
+          class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-[0.02em] text-muted"
+        >
+          <span class="inline-flex items-center gap-2 font-medium text-ink">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            {m.hero_role({}, { locale })}
+          </span>
+          <span aria-hidden="true" class="text-subtle">·</span>
+          <span class="text-subtle">{m.hero_location({}, { locale })}</span>
+        </div>
+
+        <h1 class="heading-display mt-2 text-[2.25rem] font-semibold text-ink sm:text-[3.25rem]">
+          {profile.name}
+        </h1>
+      </div>
+    </div>
+
+    <p
+      style="--delay: 40ms; --travel: 10px"
+      class="mt-6 max-w-[44ch] text-balance text-xl font-normal leading-[1.42] tracking-[-0.015em] text-ink/85 sm:text-[1.4375rem]"
+    >
+      <span
+        data-wave-trigger
+        class="wave-trigger inline-flex cursor-pointer select-none items-baseline gap-1.5 font-semibold text-ink"
+      >
+        <HandWavingIcon
+          className="wave-hand inline-block h-[1.05em] w-[1.05em] shrink-0 translate-y-[0.12em] text-accent"
+          weight="duotone"
+          aria-hidden="true"
+        />
+        <span>{m.hero_greeting({}, { locale })}</span>
+      </span>{" "}
+      {m.hero_tagline_prefix({}, { locale })}{" "}
+      <em class="font-medium italic text-ink">{m.hero_tagline_emphasis({}, { locale })}</em>.
+    </p>
+
+    <p
+      style="--delay: 75ms; --travel: 8px"
+      class="mt-5 max-w-[62ch] text-pretty text-[15px] leading-[1.72] text-muted sm:text-[15.5px]"
+    >
+      {m.hero_summary({}, { locale })}
+    </p>
+
+    <p
+      style="--delay: 105ms; --travel: 6px"
+      class="mt-3.5 max-w-[62ch] text-pretty text-[15px] leading-[1.72] text-muted sm:text-[15.5px]"
+    >
+      {m.hero_personal_note({}, { locale })}
+    </p>
+
+    <div
+      style="--delay: 130ms; --travel: 6px"
+      class="mt-8 flex flex-wrap items-center gap-2.5"
+    >
+      <a
+        href={profile.cvPath}
+        download="Ahmad-Dhana-Renomi-CV.pdf"
+        class="pressable ui-control inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-medium text-canvas shadow-(--shadow-subtle) hover:opacity-90 sm:h-10"
+      >
+        <DownloadSimpleIcon className="h-4 w-4" weight="regular" aria-hidden="true" />
+        <span>{m.hero_download_cv({}, { locale })}</span>
+      </a>
+
+      <button
+        type="button"
+        data-copy-email={profile.email}
+        data-copied-label={m.hero_copied({}, { locale })}
+        aria-label={copyEmailAria}
+        title={copyEmailAria}
+        class="pressable hover-surface ui-control inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-sm font-medium text-ink sm:h-10"
+      >
+        <span class="copy-icon-slot" aria-hidden="true">
+          <span class="copy-icon-copy text-muted">
+            <CopyIcon className="h-4 w-4" weight="regular" />
+          </span>
+          <span class="copy-icon-check text-accent">
+            <CheckIcon className="h-4 w-4" weight="bold" />
+          </span>
+        </span>
+        <span data-copy-text>{profile.email}</span>
+      </button>
+      <span data-copy-live class="sr-only" role="status"></span>
+
+      <span class="mx-0.5 hidden h-5 w-px bg-line sm:inline-block" aria-hidden="true"></span>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile (renomi)"
+          title="GitHub · @renomi"
+          class="pressable hover-surface ui-control inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:text-ink sm:h-10 sm:w-10"
+        >
+          <GithubLogoIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
+        </a>
+
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile (dhanarenomi)"
+          title="LinkedIn · dhanarenomi"
+          class="pressable hover-surface ui-control inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:text-ink sm:h-10 sm:w-10"
+        >
+          <LinkedinLogoIcon className="h-4.5 w-4.5" weight="regular" aria-hidden="true" />
+        </a>
+
+        <a
+          href={profile.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X profile (dhanarenomi)"
+          title="X · @dhanarenomi"
+          class="pressable hover-surface ui-control inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-surface text-muted hover:text-ink sm:h-10 sm:w-10"
+        >
+          <XLogoIcon className="h-4.25 w-4.25" weight="regular" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  if (copyBtn) {
+    const textEl = copyBtn.querySelector<HTMLElement>("[data-copy-text]");
+    const liveEl = document.querySelector<HTMLElement>("[data-copy-live]");
+    const email = copyBtn.dataset.copyEmail ?? "";
+    const copiedLabel = copyBtn.dataset.copiedLabel ?? "Copied";
+    let resetTimer: number | undefined;
+    let lastAnnouncement = "";
+
+    const handleCopyEmail = async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+
+      if (textEl) textEl.textContent = copiedLabel;
+      copyBtn.dataset.copied = "true";
+
+      if (liveEl) {
+        let message = `${copiedLabel}: ${email}`;
+        if (message === lastAnnouncement) {
+          message += "\u00A0";
+        }
+        lastAnnouncement = message;
+        liveEl.textContent = "";
+        window.requestAnimationFrame(() => {
+          liveEl.textContent = message;
+        });
+      }
+
+      if (resetTimer !== undefined) {
+        window.clearTimeout(resetTimer);
+      }
+      resetTimer = window.setTimeout(() => {
+        if (textEl) textEl.textContent = email;
+        delete copyBtn.dataset.copied;
+        if (liveEl) liveEl.textContent = "";
+      }, 2000);
+    };
+
+    copyBtn.addEventListener("click", handleCopyEmail);
+  }
+
+  const waveTrigger = document.querySelector<HTMLElement>("[data-wave-trigger]");
+  const waveHand = waveTrigger?.querySelector<HTMLElement>(".wave-hand");
+  if (waveTrigger && waveHand) {
+    const triggerWave = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      waveHand.classList.remove("is-waving");
+      void waveHand.offsetWidth;
+      waveHand.classList.add("is-waving");
+      waveHand.addEventListener(
+        "animationend",
+        () => waveHand.classList.remove("is-waving"),
+        { once: true },
+      );
+    };
+
+    waveTrigger.addEventListener("click", triggerWave);
+  }
+</script>

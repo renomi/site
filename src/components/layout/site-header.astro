@@ -1,0 +1,163 @@
+---
+import profile from "@/data/profile.json";
+import { getAlternateLocalePath, getLocalizedPath, resolveLocale, type Locale } from "@/i18n/utils";
+import * as m from "@/paraglide/messages.js";
+
+import ThemeToggle from "./theme-toggle.astro";
+
+type Props = {
+  isNotFound?: boolean;
+};
+
+const { isNotFound = false } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const targetLocale: Locale = locale === "id" ? "en" : "id";
+const pathname = Astro.url.pathname;
+const normalizeSlash = (path: string): string => path.replace(/\/+$/, "") || "/";
+const homePath = getLocalizedPath(locale);
+const isHome = !isNotFound && normalizeSlash(pathname) === normalizeSlash(homePath);
+const alternatePath = isNotFound
+  ? getLocalizedPath(targetLocale)
+  : getAlternateLocalePath(pathname, targetLocale);
+---
+
+<header
+  class="pointer-events-none sticky top-0 z-40 flex justify-center px-3 pt-[calc(0.875rem+env(safe-area-inset-top,0px))] sm:px-4"
+>
+  <div
+    class="glass-dock pointer-events-auto inline-flex max-w-full items-center gap-0.5 rounded-full p-1.5"
+  >
+    <nav
+      data-dock-nav
+      aria-label={m.nav_primary_aria({}, { locale })}
+      class="flex items-center gap-0.5"
+    >
+      <a
+        href={isHome ? "#intro" : homePath}
+        data-nav-target="intro"
+        data-active={isHome ? "true" : "false"}
+        aria-current={isHome ? "location" : undefined}
+        aria-label={profile.name}
+        title={profile.name}
+        class="pressable dock-item ui-control inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold tracking-tight text-muted"
+      >
+        D
+      </a>
+      <a
+        href={isHome ? "#experience" : `${homePath}#experience`}
+        data-nav-target="experience"
+        data-active="false"
+        class="pressable dock-item ui-control inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-xs font-medium text-muted sm:px-3.5 sm:text-[13px]"
+      >
+        {m.nav_experience({}, { locale })}
+      </a>
+      <a
+        href={isHome ? "#stack" : `${homePath}#stack`}
+        data-nav-target="stack"
+        data-active="false"
+        class="pressable dock-item ui-control inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-xs font-medium text-muted sm:px-3.5 sm:text-[13px]"
+      >
+        {m.nav_stack({}, { locale })}
+      </a>
+    </nav>
+
+    <span class="mx-1 h-4 w-px bg-line" aria-hidden="true"></span>
+
+    <div class="flex items-center gap-0.5">
+      <a
+        href={alternatePath}
+        hreflang={targetLocale}
+        aria-label={m.lang_switch_aria({}, { locale })}
+        title={m.lang_switch_title({}, { locale })}
+        data-lang-switch={isNotFound ? undefined : ""}
+        class="pressable dock-item ui-control inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2.5 font-mono text-[11px] tracking-wide"
+      >
+        <span class={locale === "en" ? "font-semibold text-ink" : "text-subtle"}>EN</span>
+        <span aria-hidden="true" class="text-subtle/60">/</span>
+        <span class={locale === "id" ? "font-semibold text-ink" : "text-subtle"}>ID</span>
+      </a>
+      <ThemeToggle
+        switchToLight={m.theme_switch_to_light({}, { locale })}
+        switchToDark={m.theme_switch_to_dark({}, { locale })}
+      />
+    </div>
+  </div>
+</header>
+
+<script>
+  const langSwitchLink = document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
+  langSwitchLink?.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    try {
+      sessionStorage.setItem(
+        "lang-switch-scroll",
+        JSON.stringify({ y: window.scrollY, ts: Date.now() }),
+      );
+    } catch {
+      // storage blocked
+    }
+  });
+
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"));
+  const sections = ["intro", "experience", "stack"]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sections.length === 3) {
+    let currentActive = "intro";
+    let ticking = false;
+
+    const setActiveNav = (id: string) => {
+      if (id === currentActive) return;
+      currentActive = id;
+      navLinks.forEach((link) => {
+        const isActive = link.dataset.navTarget === id;
+        link.dataset.active = isActive ? "true" : "false";
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+              break;
+            }
+          }
+        },
+        { rootMargin: "-25% 0px -65% 0px", threshold: 0 },
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          const y = window.scrollY;
+          if (y < 48) {
+            setActiveNav("intro");
+            return;
+          }
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          if (maxScroll > 0 && y >= maxScroll - 24) {
+            setActiveNav("stack");
+          }
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>

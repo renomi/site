@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+
+import SiteFooter from "@/components/layout/site-footer.astro";
+import SiteHeader from "@/components/layout/site-header.astro";
+import { resolveLocale } from "@/i18n/utils";
+import BaseLayout from "@/layouts/base-layout.astro";
+import * as m from "@/paraglide/messages.js";
+
+import { ExperienceStackExplorer } from "./experience-stack-explorer";
+import HeroSection from "./hero-section.astro";
+
+const locale = resolveLocale(Astro.currentLocale);
+
+const experienceEntries = (await getCollection("experience")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const stackEntries = (await getCollection("stack")).sort((a, b) => a.data.order - b.data.order);
+
+const experiences = experienceEntries.map((entry) => ({
+  id: entry.data.id,
+  company: entry.data.company,
+  monogram: entry.data.monogram,
+  legalName: entry.data.legalName,
+  role: entry.data.role,
+  period: entry.data.period[locale],
+  location: entry.data.location[locale],
+  current: entry.data.current,
+  domains: entry.data.domains,
+  tech: entry.data.tech,
+  summary: entry.data.summary[locale],
+  highlights: entry.data.highlights[locale],
+}));
+
+const stackCategories = stackEntries.map((entry) => ({
+  id: entry.data.id,
+  category: entry.data.category[locale],
+  description: entry.data.description[locale],
+  items: entry.data.items,
+}));
+---
+
+<BaseLayout>
+  <div class="flex min-h-dvh flex-col">
+    <SiteHeader />
+    <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-4xl flex-1 px-4 focus:outline-none sm:px-6">
+      <HeroSection />
+      <ExperienceStackExplorer
+        client:visible
+        locale={locale}
+        experiences={experiences}
+        stackCategories={stackCategories}
+        labels={{
+          kickerNumber: m.experience_kicker_number({}, { locale }),
+          kicker: m.experience_kicker({}, { locale }),
+          heading: m.experience_heading({}, { locale }),
+          currentBadge: m.experience_current_badge({}, { locale }),
+          tablistAria: m.experience_tablist_aria({}, { locale }),
+          tabs: {
+            all: m.experience_tab_all({}, { locale }),
+            web: m.experience_tab_web({}, { locale }),
+            mobile: m.experience_tab_mobile({}, { locale }),
+            tooling: m.experience_tab_tooling({}, { locale }),
+          },
+          stackKickerNumber: m.stack_kicker_number({}, { locale }),
+          stackKicker: m.stack_kicker({}, { locale }),
+          stackHeading: m.stack_heading({}, { locale }),
+          resetFilter: m.stack_reset_filter({}, { locale }),
+        }}
+      />
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

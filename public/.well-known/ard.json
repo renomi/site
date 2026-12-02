@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:dhanarenomi.pages.dev:site:profile-skill",
+      "displayName": "Ahmad Dhana Renomi — Personal Site",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://dhanarenomi.pages.dev/skills/profile.md",
+      "description": "Structured career timeline, technical stack, and contact details for Ahmad Dhana Renomi (Software Engineer).",
+      "representativeQueries": [
+        "What is Ahmad Dhana Renomi's engineering experience and current role?",
+        "Which frontend, mobile, and tooling technologies does Dhana work with?",
+        "How can I download Ahmad Dhana Renomi's CV or contact him?"
+      ],
+      "tags": ["personal-site", "profile", "software-engineer"],
+      "trustManifest": {
+        "identity": "https://dhanarenomi.pages.dev"
+      }
+    }
+  ]
+}

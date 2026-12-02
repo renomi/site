@@ -1,0 +1,48 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal site, writing, and projects by Ahmad Dhana Renomi.",
+  "homepage": "https://dhanarenomi.pages.dev",
+  "author": "Ahmad Dhana Renomi",
+  "repository": "https://github.com/renomi/site",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "bun run i18n:compile && astro build",
+    "preview": "astro preview",
+    "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --emit-ts-declarations",
+    "check": "bun run i18n:compile && astro sync && astro check",
+    "lint": "oxlint",
+    "format": "oxfmt --write && bun scripts/format-astro-frontmatter.ts",
+    "format:check": "oxfmt --check && bun scripts/format-astro-frontmatter.ts --check",
+    "prepare": "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "verify": "bun run check && bun run lint && bun run format:check && bun run build"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@inlang/paraglide-js": "^3.2.2",
+    "@inlang/plugin-message-format": "^4.6.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "oxc-transform-react": "^0.158.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "typescript": "^6.0.3"
+  }
+}

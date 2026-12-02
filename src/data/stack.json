@@ -1,0 +1,87 @@
+[
+  {
+    "id": "core",
+    "order": 1,
+    "category": {
+      "en": "Core Technologies",
+      "id": "Teknologi Utama"
+    },
+    "description": {
+      "en": "Languages, UI frameworks, monorepo orchestration, and document rendering across web and mobile.",
+      "id": "Bahasa, framework UI, setup monorepo, hingga rendering dokumen di web dan mobile."
+    },
+    "items": [
+      { "name": "TypeScript", "domains": ["web", "mobile", "tooling"] },
+      { "name": "React", "domains": ["web", "mobile"] },
+      { "name": "Next.js", "domains": ["web"] },
+      { "name": "React Native", "domains": ["mobile"] },
+      { "name": "Expo", "domains": ["mobile"] },
+      { "name": "React Router", "domains": ["web"] },
+      { "name": "Node.js", "domains": ["web", "tooling"] },
+      { "name": "Turborepo", "domains": ["web", "tooling"] },
+      { "name": "GraphQL (Codegen)", "domains": ["web", "mobile"] },
+      { "name": "Tailwind CSS", "domains": ["web"] },
+      { "name": "React PDF", "domains": ["web"] }
+    ]
+  },
+  {
+    "id": "state",
+    "order": 2,
+    "category": {
+      "en": "State & Data Management",
+      "id": "State & Data"
+    },
+    "description": {
+      "en": "Client cache lifecycles, predictable stores, and URL-synchronized application state.",
+      "id": "Pengelolaan client cache, state store yang rapi dan predictable, serta state yang sinkron dengan URL."
+    },
+    "items": [
+      { "name": "TanStack Query", "domains": ["web", "mobile"] },
+      { "name": "Zustand", "domains": ["web", "mobile"] },
+      { "name": "Redux Toolkit", "domains": ["web", "mobile"] },
+      { "name": "nuqs", "domains": ["web"] }
+    ]
+  },
+  {
+    "id": "forms",
+    "order": 3,
+    "category": {
+      "en": "Forms & Validation",
+      "id": "Form & Validasi"
+    },
+    "description": {
+      "en": "Schema-driven form validation and complex multi-step enterprise workflows.",
+      "id": "Validasi form berbasis schema untuk workflow enterprise multi-step yang kompleks."
+    },
+    "items": [
+      { "name": "React Hook Form", "domains": ["web", "mobile"] },
+      { "name": "Zod", "domains": ["web", "mobile"] },
+      { "name": "Formik", "domains": ["web", "mobile"] }
+    ]
+  },
+  {
+    "id": "tooling",
+    "order": 4,
+    "category": {
+      "en": "Tooling & Testing",
+      "id": "Tooling & Testing"
+    },
+    "description": {
+      "en": "High-speed linting, isolated UI verification, feature flags, and automated test suites.",
+      "id": "Linting cepat, pengujian UI terisolasi, feature flag, hingga automated testing."
+    },
+    "items": [
+      { "name": "Oxlint", "domains": ["tooling", "web"] },
+      { "name": "Oxfmt", "domains": ["tooling", "web"] },
+      { "name": "ESLint", "domains": ["tooling", "web", "mobile"] },
+      { "name": "Prettier", "domains": ["tooling", "web", "mobile"] },
+      { "name": "Vitest", "domains": ["tooling", "web"] },
+      { "name": "Jest", "domains": ["tooling", "mobile"] },
+      { "name": "Playwright", "domains": ["tooling", "web"] },
+      { "name": "React Testing Library", "domains": ["tooling", "web"] },
+      { "name": "React Native Testing Library", "domains": ["tooling", "mobile"] },
+      { "name": "Storybook", "domains": ["tooling", "web", "mobile"] },
+      { "name": "Unleash", "domains": ["tooling", "web"] }
+    ]
+  }
+]

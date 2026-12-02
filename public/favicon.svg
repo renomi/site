@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #181a1f; }
+    .ring { stroke: #ffffff; stroke-opacity: 0.1; }
+    .fg { fill: #ffffff; }
+    .dot { fill: #6ba3ff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f1f2f4; }
+      .ring { stroke: #181a1f; stroke-opacity: 0.08; }
+      .fg { fill: #14161a; }
+      .dot { fill: #2c62c4; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8" />
+  <rect class="ring" x="0.5" y="0.5" width="31" height="31" rx="7.5" />
+  <path
+    class="fg"
+    fill-rule="evenodd"
+    d="M7 8.5h5.5a7.5 7.5 0 0 1 0 15H7v-15Zm3.3 3.2v8.6h2.2a4.3 4.3 0 0 0 0-8.6h-2.2Z"
+  />
+  <circle class="dot" cx="23" cy="21.5" r="2" />
+</svg>

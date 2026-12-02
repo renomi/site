@@ -1,0 +1,46 @@
+---
+import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
+
+type Props = {
+  switchToLight: string;
+  switchToDark: string;
+};
+
+const { switchToLight, switchToDark } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-label-light={switchToLight}
+  data-label-dark={switchToDark}
+  aria-label={switchToDark}
+  title={switchToDark}
+  class="pressable dock-item ui-control inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted"
+>
+  <MoonIcon className="hidden h-4 w-4 dark:block" weight="regular" aria-hidden="true" />
+  <SunIcon className="block h-4 w-4 dark:hidden" weight="regular" aria-hidden="true" />
+</button>
+
+<script>
+  import { getThemeSnapshot, subscribeToTheme, toggleThemeWithWipe } from "@/lib/theme";
+
+  const toggleBtn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  if (toggleBtn) {
+    const labelLight = toggleBtn.dataset.labelLight ?? "Switch to light theme";
+    const labelDark = toggleBtn.dataset.labelDark ?? "Switch to dark theme";
+
+    const syncLabel = () => {
+      const nextLabel = getThemeSnapshot() === "dark" ? labelLight : labelDark;
+      toggleBtn.setAttribute("aria-label", nextLabel);
+      toggleBtn.setAttribute("title", nextLabel);
+    };
+
+    syncLabel();
+    subscribeToTheme(syncLabel);
+
+    toggleBtn.addEventListener("click", () => {
+      toggleThemeWithWipe(getThemeSnapshot() !== "dark");
+    });
+  }
+</script>

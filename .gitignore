@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+src/paraglide/
+project.inlang/cache/
+.DS_Store
+.env
+.env.*
+
+# Local agent config
+.agents/
+.claude/
+.codegraph/
+skills-lock.json

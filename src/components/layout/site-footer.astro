@@ -1,0 +1,77 @@
+---
+import {
+  ArrowUpIcon,
+  EnvelopeSimpleIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+  XLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
+
+import profile from "@/data/profile.json";
+import { resolveLocale } from "@/i18n/utils";
+import * as m from "@/paraglide/messages.js";
+
+const locale = resolveLocale(Astro.currentLocale);
+const topAria = m.footer_top_aria({}, { locale });
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line py-8">
+  <div
+    class="mx-auto flex max-w-4xl flex-col gap-3 px-4 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6"
+  >
+    <p>&copy; {year} {profile.name}</p>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1">
+        <a
+          href={`mailto:${profile.email}`}
+          aria-label={m.footer_email_aria({ email: profile.email }, { locale })}
+          title={`${m.footer_email({}, { locale })} · ${profile.email}`}
+          class="pressable hover-link ui-control inline-flex h-10 w-10 items-center justify-center rounded-lg"
+        >
+          <EnvelopeSimpleIcon className="h-4.25 w-4.25" weight="regular" aria-hidden="true" />
+        </a>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile (renomi)"
+          title="GitHub · @renomi"
+          class="pressable hover-link ui-control inline-flex h-10 w-10 items-center justify-center rounded-lg"
+        >
+          <GithubLogoIcon className="h-4.25 w-4.25" weight="regular" aria-hidden="true" />
+        </a>
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile (dhanarenomi)"
+          title="LinkedIn · dhanarenomi"
+          class="pressable hover-link ui-control inline-flex h-10 w-10 items-center justify-center rounded-lg"
+        >
+          <LinkedinLogoIcon className="h-4.25 w-4.25" weight="regular" aria-hidden="true" />
+        </a>
+        <a
+          href={profile.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X profile (dhanarenomi)"
+          title="X · @dhanarenomi"
+          class="pressable hover-link ui-control inline-flex h-10 w-10 items-center justify-center rounded-lg"
+        >
+          <XLogoIcon className="h-4 w-4" weight="regular" aria-hidden="true" />
+        </a>
+      </div>
+      <span class="h-4 w-px bg-line" aria-hidden="true"></span>
+      <a
+        href="#top"
+        aria-label={topAria}
+        title={topAria}
+        class="pressable hover-link ui-control inline-flex h-10 w-10 items-center justify-center rounded-lg"
+      >
+        <ArrowUpIcon className="h-4 w-4" weight="regular" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

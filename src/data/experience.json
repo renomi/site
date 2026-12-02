@@ -1,0 +1,201 @@
+[
+  {
+    "id": "inaproc",
+    "order": 1,
+    "company": "INAPROC",
+    "monogram": "IN",
+    "legalName": "GovTech Procurement by Telkom Indonesia",
+    "role": "Mid-Level Software Engineer",
+    "period": {
+      "en": "Aug 2026 - Present",
+      "id": "Agu 2026 - Sekarang"
+    },
+    "location": {
+      "en": "South Jakarta, Greater Jakarta",
+      "id": "Jakarta Selatan, Jabodetabek"
+    },
+    "current": true,
+    "domains": ["web", "tooling"],
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "Turborepo",
+      "TanStack Query",
+      "Zustand",
+      "GraphQL",
+      "Oxlint",
+      "React PDF"
+    ],
+    "summary": {
+      "en": "Building and scaling multi-app Next.js monorepo workflows for national procurement—from multi-role approvals and print-ready contracts to server-load hardening and Oxc tooling.",
+      "id": "Membangun dan men-scale workflow lintas aplikasi di monorepo Next.js untuk sistem pengadaan nasional—dari approval multi-role dan kontrak siap cetak sampai optimasi beban server dan tooling Oxc."
+    },
+    "highlights": {
+      "en": [
+        "Built and scaled features across multiple apps in a Next.js monorepo, migrating legacy flows into shared packages",
+        "Delivered end-to-end order and contract flows, covering multi-role approvals, contract amendments, and feature-flagged releases",
+        "Developed a bulk spreadsheet upload and validation flow to configure shipping rates across 500+ regions",
+        "Built dynamic, print-ready contract and handover PDFs, resolving multi-page table overflow and layout edge cases",
+        "Reduced unnecessary server load across shared navigation components by making Next.js link prefetching opt-in, enforced by lint rules",
+        "Eliminated loading flicker and layout shift on contract e-signing pages",
+        "Refactored query lifecycles and Zustand stores to cut redundant re-renders, backed by new unit tests",
+        "Migrated a Next.js app from ESLint and Prettier to Oxlint and Oxfmt, cutting lint time by 76%"
+      ],
+      "id": [
+        "Membangun dan men-scale fitur lintas aplikasi di monorepo Next.js, sekaligus memindahkan flow lama ke shared packages",
+        "Mengerjakan flow order dan kontrak secara end-to-end—mencakup approval multi-role, adendum kontrak, dan rilis bertahap dengan feature flag",
+        "Mengembangkan fitur upload & validasi spreadsheet massal untuk mengatur tarif ongkir di 500+ wilayah",
+        "Membangun PDF kontrak dan berita acara serah terima dinamis yang siap cetak, sekaligus menangani tabel terpotong lintas halaman dan edge case layout",
+        "Mengurangi beban server yang tidak perlu di komponen navigasi bersama dengan menjadikan Next.js link prefetching opt-in yang dijaga lint rules",
+        "Menghilangkan loading flicker dan layout shift di halaman e-signing kontrak",
+        "Refactor lifecycle query dan Zustand store untuk menekan re-render berlebih, lengkap dengan unit test baru",
+        "Memigrasikan aplikasi Next.js dari ESLint & Prettier ke Oxlint & Oxfmt—waktu lint turun hingga 76%"
+      ]
+    }
+  },
+  {
+    "id": "edot",
+    "order": 2,
+    "company": "eDOT",
+    "monogram": "eD",
+    "legalName": "PT. Elektronik Distribusi Otomatisasi Terkemuka",
+    "role": "Senior Frontend Developer",
+    "period": {
+      "en": "Feb 2026 - May 2026",
+      "id": "Feb 2026 - Mei 2026"
+    },
+    "location": {
+      "en": "South Jakarta, Greater Jakarta",
+      "id": "Jakarta Selatan, Jabodetabek"
+    },
+    "current": false,
+    "domains": ["web", "mobile"],
+    "tech": [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Next.js",
+      "Redux Toolkit",
+      "React Hook Form",
+      "Tailwind CSS"
+    ],
+    "summary": {
+      "en": "Owned merchant-facing web and mobile applications powering high-frequency store and kitchen operations.",
+      "id": "Menangani aplikasi web dan mobile untuk merchant yang dipakai setiap hari dalam operasional toko dan dapur."
+    },
+    "highlights": {
+      "en": [
+        "Point of Sale (POS): Built and shipped features for the mobile POS app handling daily cashier transactions and in-store merchant operations",
+        "Kitchen Display System (KDS): Maintained and improved the real-time kitchen display app for order tracking and kitchen prep queues",
+        "Merchant Dashboard: Built web dashboard workflows enabling store owners to oversee and manage daily operations",
+        "Partnered directly with product and design to streamline day-to-day merchant workflows across web and mobile"
+      ],
+      "id": [
+        "Point of Sale (POS): Mengembangkan dan merilis fitur di aplikasi POS mobile untuk transaksi kasir dan operasional harian toko",
+        "Kitchen Display System (KDS): Merawat dan menyempurnakan aplikasi kitchen display real-time untuk memantau pesanan masuk dan antrean dapur",
+        "Merchant Dashboard: Membangun alur dashboard web agar pemilik toko bisa memantau dan mengatur operasional harian dengan mudah",
+        "Berkolaborasi langsung dengan tim produk dan desain untuk menyederhanakan workflow harian merchant di web maupun mobile"
+      ]
+    }
+  },
+  {
+    "id": "jenius",
+    "order": 3,
+    "company": "JENIUS",
+    "monogram": "JN",
+    "legalName": "PT. Bank SMBC Indonesia Tbk",
+    "role": "Software Engineer",
+    "period": {
+      "en": "Aug 2023 - Dec 2025",
+      "id": "Agu 2023 - Des 2025"
+    },
+    "location": {
+      "en": "South Jakarta, Greater Jakarta",
+      "id": "Jakarta Selatan, Jabodetabek"
+    },
+    "current": false,
+    "domains": ["mobile", "tooling"],
+    "tech": [
+      "TypeScript",
+      "React Native",
+      "Fabric",
+      "TurboModules",
+      "GraphQL",
+      "Redux",
+      "Storybook",
+      "Jest"
+    ],
+    "summary": {
+      "en": "Led React Native New Architecture adoption, local package DX tooling, GraphQL data access, and cross-app QRIS payment experiences in digital banking.",
+      "id": "Memimpin adopsi React Native New Architecture, tooling pengembangan local package, layer data GraphQL, sampai fitur pembayaran QRIS lintas aplikasi di digital banking."
+    },
+    "highlights": {
+      "en": [
+        "Led the adoption of the React Native New Architecture (Fabric, TurboModules) and major version upgrades, resolving breaking changes across modules",
+        "Developed core features for the Jenius Daya app and expanded the shared mobile UI Kit across multiple applications",
+        "Built share-to-pay for QRIS, letting users pay by sharing a QR image from other apps into Jenius",
+        "Built a Metro symlink and extraNodeModules workflow for developing shared React Native packages locally without wml/yalc, with a Husky pre-commit check to keep linked dependencies out of Git",
+        "Implemented a GraphQL gateway layer to standardize client data access",
+        "Introduced Storybook for isolated UI testing, refined ESLint/TypeScript rulesets, and authored internal engineering guides",
+        "Expanded Jest and React Native Testing Library coverage to reduce regressions"
+      ],
+      "id": [
+        "Memimpin adopsi React Native New Architecture (Fabric, TurboModules) dan upgrade versi mayor, termasuk menyelesaikan breaking changes lintas modul",
+        "Mengembangkan fitur inti aplikasi Jenius Daya serta memperluas shared mobile UI Kit agar bisa dipakai di berbagai aplikasi",
+        "Membangun fitur share-to-pay QRIS sehingga pengguna bisa langsung bayar cukup dengan membagikan gambar QR dari aplikasi lain ke Jenius",
+        "Menyiapkan workflow pengembangan shared package React Native secara lokal lewat symlink dan extraNodeModules di Metro sebagai pengganti wml/yalc, dilengkapi pre-commit check Husky agar link lokal tidak ikut ter-commit",
+        "Membangun layer GraphQL gateway untuk menyeragamkan cara client mengakses data",
+        "Memperkenalkan Storybook untuk testing UI secara terisolasi, merapikan ruleset ESLint/TypeScript, dan menulis panduan engineering internal",
+        "Memperluas test coverage dengan Jest dan React Native Testing Library untuk meminimalkan regresi"
+      ]
+    }
+  },
+  {
+    "id": "lyrid",
+    "order": 4,
+    "company": "PT. Lyrid Prima Indonesia",
+    "monogram": "LP",
+    "legalName": "Software Engineering Consultancy",
+    "role": "Software Engineer",
+    "period": {
+      "en": "Oct 2019 - Aug 2023",
+      "id": "Okt 2019 - Agu 2023"
+    },
+    "location": {
+      "en": "North Jakarta, Greater Jakarta",
+      "id": "Jakarta Utara, Jabodetabek"
+    },
+    "current": false,
+    "domains": ["mobile", "web"],
+    "tech": [
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Angular",
+      "Ionic",
+      "Zustand",
+      "TanStack Query",
+      "Reanimated"
+    ],
+    "summary": {
+      "en": "Delivered production mobile and web products across property management, sales enablement, F&B, and retail inventory—leading multiple Ionic-to-React Native migrations.",
+      "id": "Membangun produk mobile dan web untuk manajemen properti, sales, F&B, hingga inventori ritel—termasuk memimpin beberapa migrasi dari Ionic ke React Native."
+    },
+    "highlights": {
+      "en": [
+        "Smart Estate Management: Built a tenant-and-property communication platform and led its migration from Ionic to React Native",
+        "Smart Estate Sales: Developed a property booking application for sales teams and migrated the legacy Ionic app to React Native",
+        "Kalasan App: Built and maintained a mobile food-ordering app to streamline customer checkout",
+        "TokoEmas App: Developed a merchant app for managing purchasing and real-time inventory",
+        "Collaborated with product teams to define requirements and contributed to documentation and code reviews across projects"
+      ],
+      "id": [
+        "Smart Estate Management: Membangun platform komunikasi penghuni dan pengelola properti, sekaligus memimpin migrasinya dari Ionic ke React Native",
+        "Smart Estate Sales: Mengembangkan aplikasi booking properti untuk tim sales dan memigrasikan aplikasi Ionic lama ke React Native",
+        "Kalasan App: Membangun dan merawat aplikasi pesan makanan mobile untuk menyederhanakan proses checkout pelanggan",
+        "TokoEmas App: Mengembangkan aplikasi merchant untuk mengelola pembelian dan stok inventori secara real-time",
+        "Berkolaborasi dengan tim produk untuk mematangkan kebutuhan fitur, sekaligus menjaga dokumentasi dan code review lintas proyek"
+      ]
+    }
+  }
+]
